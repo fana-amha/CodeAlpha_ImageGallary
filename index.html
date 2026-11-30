@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Curated Responsive Image Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <span class="brand-eyebrow">CodeAlpha Visual Archive</span>
+          <h1 class="brand-title">Lumina Gallery</h1>
+          <p class="brand-subtitle">
+            A curated collection of landscape, architectural, urban, and minimalist frames—crafted with smooth transitions, interactive CSS filters, and keyboard-ready lightbox navigation.
+          </p>
+        </div>
+
+        <div class="header-meta">
+          <div class="stat-pill" aria-live="polite">
+            <span class="stat-dot" aria-hidden="true"></span>
+            <span id="galleryCount">Showing 7 of 7 frames</span>
+          </div>
+          <label class="search-box" aria-label="Search images">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search titles or moods..."
+              autocomplete="off"
+            />
+          </label>
+        </div>
+      </div>
+
+      <section class="controls-bar" aria-label="Gallery filters and visual styles">
+        <div class="control-group">
+          <span class="control-label">Category</span>
+          <div class="pill-row" id="categoryFilters" role="group" aria-label="Filter by category">
+            <button type="button" class="filter-pill is-active" data-category="all" aria-pressed="true">
+              All
+            </button>
+            <button type="button" class="filter-pill" data-category="nature" aria-pressed="false">
+              Nature
+            </button>
+            <button type="button" class="filter-pill" data-category="architecture" aria-pressed="false">
+              Architecture
+            </button>
+            <button type="button" class="filter-pill" data-category="urban" aria-pressed="false">
+              Urban
+            </button>
+            <button type="button" class="filter-pill" data-category="minimal" aria-pressed="false">
+              Minimal
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Tone Filter</span>
+          <div class="pill-row" id="toneFilters" role="group" aria-label="Apply image tone filter">
+            <button type="button" class="tone-pill is-active" data-tone="original" aria-pressed="true">
+              Original
+            </button>
+            <button type="button" class="tone-pill" data-tone="noir" aria-pressed="false">
+              Noir
+            </button>
+            <button type="button" class="tone-pill" data-tone="warm" aria-pressed="false">
+              Warm
+            </button>
+            <button type="button" class="tone-pill" data-tone="cool" aria-pressed="false">
+              Cool
+            </button>
+            <button type="button" class="tone-pill" data-tone="vivid" aria-pressed="false">
+              Vivid
+            </button>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main class="gallery-main">
+      <div class="gallery-grid" id="galleryGrid" data-tone="original"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="empty-title">No frames match your current filter.</p>
+        <p class="empty-copy">Try clearing your search query or switching back to all categories.</p>
+        <button type="button" class="reset-btn" id="resetFiltersBtn">Reset Filters</button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>Use <kbd>←</kbd> <kbd>→</kbd> to navigate in lightbox view, <kbd>Esc</kbd> to close, or swipe on touch devices.</p>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    aria-hidden="true"
+  >
+    <div class="lightbox-backdrop" data-close="true"></div>
+
+    <div class="lightbox-shell">
+      <header class="lightbox-topbar">
+        <div class="lightbox-counter" id="lightboxCounter">1 / 8</div>
+
+        <div class="lightbox-actions">
+          <div class="lightbox-tone-strip" id="lightboxTones" role="group" aria-label="Lightbox tone filter">
+            <button type="button" class="lb-tone-btn is-active" data-tone="original">Original</button>
+            <button type="button" class="lb-tone-btn" data-tone="noir">Noir</button>
+            <button type="button" class="lb-tone-btn" data-tone="warm">Warm</button>
+            <button type="button" class="lb-tone-btn" data-tone="cool">Cool</button>
+            <button type="button" class="lb-tone-btn" data-tone="vivid">Vivid</button>
+          </div>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="zoomToggleBtn"
+            aria-label="Toggle image zoom"
+            aria-pressed="false"
+            title="Zoom (Z)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              <line x1="11" y1="8" x2="11" y2="14" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="autoplayBtn"
+            aria-label="Toggle slideshow"
+            aria-pressed="false"
+            title="Slideshow (Space)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" id="autoplayIcon">
+              <polygon points="7 5 19 12 7 19 7 5" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn close-btn"
+            id="closeLightboxBtn"
+            aria-label="Close lightbox"
+            title="Close (Esc)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="lightbox-stage">
+        <button
+          type="button"
+          class="nav-arrow nav-prev"
+          id="prevBtn"
+          aria-label="Previous image"
+          title="Previous (Left Arrow)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <figure class="lightbox-figure" id="lightboxFigure">
+          <div class="lightbox-image-wrap">
+            <img id="lightboxImage" src="" alt="" data-tone="original" />
+          </div>
+          <figcaption class="lightbox-caption">
+            <div class="caption-main">
+              <span class="caption-badge" id="lightboxCategory">Nature</span>
+              <h2 class="caption-title" id="lightboxTitle">Title</h2>
+            </div>
+            <p class="caption-desc" id="lightboxDesc">Description</p>
+          </figcaption>
+        </figure>
+
+        <button
+          type="button"
+          class="nav-arrow nav-next"
+          id="nextBtn"
+          aria-label="Next image"
+          title="Next (Right Arrow)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-thumbs" id="lightboxThumbs" aria-label="Image thumbnails"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
